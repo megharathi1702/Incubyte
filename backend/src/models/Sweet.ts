@@ -1,0 +1,19 @@
+import mongoose from 'mongoose';
+
+export interface ISweet extends mongoose.Document {
+  name: string;
+  category: string;
+  price: number;
+  quantity: number;
+  description?: string;
+}
+
+const SweetSchema = new mongoose.Schema<ISweet>({
+  name: { type: String, required: true, unique: true },
+  category: { type: String, required: true },
+  price: { type: Number, required: true },
+  quantity: { type: Number, required: true, default: 0 },
+  description: { type: String }
+}, { timestamps: true });
+
+export default mongoose.model<ISweet>('Sweet', SweetSchema);
